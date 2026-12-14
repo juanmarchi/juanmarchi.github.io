@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juan Pablo Marchi Portfolio</title>
+<meta name="claude:search" content="Portafolio de un artista visual 3D: renders de producto, carpintería a medida, interiores, concursos premiados y diseño gráfico (identidad, wayfinding, redes). Portada con el nombre a todo el ancho, presentación de imágenes, índice de trabajos con vista previa al pasar el mouse, método del plano al render en pasos, galería deslizable y página de experiencia profesional. Paleta marfil, carbón y borgoña, tipografía geométrica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE an independent visualisation studio's own site: confident, quiet, image-first
+   IDEA his own brand book (MARCHI: borgoña, marfil, carbón, piedra) turned into a site
+   PICTURE the renders: full-bleed slideshow, hover previews on the work index, plan-model-render stepper
+   COLOUR marfil ground, carbón ink, piedra rules, borgoña for the monogram, cursor, awards band and actions
+   TYPE Jost: 400 caps for the wordmark, 300 for titles, 400 text
+   LAYOUT wordmark across the width, slideshow full bleed, awards band, index rows, method stepper, carousel, about with photo; phone: one column */
+:root{color-scheme:light;--bg:#f3f0e8;--ink:#252525;--mute:#7c7872;--line:#d9d5cd;--stone:#c9c5bd;--bord:#592c38;--panel:#ebe7de}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Jost,"Futura","Century Gothic",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+.pad{padding-left:max(4vw,18px,env(safe-area-inset-left,0px));padding-right:max(4vw,18px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1440px;margin-inline:auto}
+h1,h2,h3{font-weight:300;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,84px)}
+h2{font-size:clamp(30px,3.4vw,52px)}
+p{margin:0}
+a:focus-visible,button:focus-visible,figure:focus-visible{outline:2px solid var(--bord);outline-offset:3px}
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.sc{border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px 28px;padding-block:14px;flex-wrap:wrap}
+.mono{display:flex;align-items:center;gap:12px;margin-right:auto}
+.mono i{width:34px;height:34px;background:var(--bord);color:var(--bg);display:grid;place-items:center;font-style:normal;font-weight:600;font-size:17px;letter-spacing:-.04em}
+.mono b{font-weight:500;font-size:16px;letter-spacing:.01em}
+.mono small{display:block;font-size:12.5px;color:var(--mute);font-weight:400;line-height:1.2}
+nav{display:flex;gap:4px 24px;flex-wrap:wrap;align-items:center}
+nav a{font-size:14.5px;color:var(--mute);padding:6px 0;position:relative}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+nav a:hover,nav a[aria-current=page]{color:var(--ink)}
+nav a:hover::after,nav a[aria-current=page]::after{transform:scaleX(1)}
+nav a.hl{color:var(--bord);font-weight:500}
+nav a.cta{background:var(--ink);color:var(--bg);padding:8px 16px}
+nav a.cta::after{display:none}
+nav a.cta:hover{background:var(--bord)}
+.view{display:none}
+.view.on{display:block;animation:fade .55s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* hero */
+.word{font-size:clamp(34px,9.6vw,172px);font-weight:400;letter-spacing:-.045em;line-height:.9;text-transform:uppercase;white-space:nowrap;margin:clamp(18px,3vw,40px) 0 clamp(14px,2vw,26px)}
+.word span{display:inline-block;animation:rise .9s cubic-bezier(.2,.7,.1,1) both}
+.word span:nth-child(2){animation-delay:.08s}.word span:nth-child(3){animation-delay:.16s;color:var(--bord)}
+@keyframes rise{from{transform:translateY(40%);opacity:0}to{transform:none;opacity:1}}
+.sub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:16px 48px;align-items:end;padding-bottom:clamp(18px,2.4vw,32px)}
+.sub p{font-size:17px;max-width:40ch}
+.sub p.m{color:var(--mute);font-size:15px}
+.sub .ctr{display:flex;gap:8px}
+.sbtn{width:48px;height:48px;border:1px solid var(--ink);background:transparent;cursor:pointer;display:grid;place-items:center;font-size:18px;transition:background .2s,color .2s}
+.sbtn:hover{background:var(--ink);color:var(--bg)}
+.show{position:relative;height:min(76svh,880px);min-height:420px;overflow:hidden;background:#1b1a19}
+.show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.1s ease,transform 7s linear}
+.show img.on{opacity:1;transform:scale(1)}
+.show .cap{position:absolute;left:max(4vw,18px);right:max(4vw,18px);bottom:22px;display:flex;justify-content:space-between;align-items:end;gap:16px;color:#fff;font-size:15px;text-shadow:0 1px 12px rgba(0,0,0,.45);pointer-events:none}
+.show .cap b{font-weight:400;font-size:clamp(20px,2vw,28px);letter-spacing:-.01em}
+.bar{position:absolute;left:0;bottom:0;height:3px;background:var(--bord);width:0}
+.bar.run{animation:prog 6s linear forwards}
+@keyframes prog{to{width:100%}}
+/* awards marquee */
+.aw{background:var(--bord);color:#f3e9ea;overflow:hidden;white-space:nowrap;padding:18px 0;display:block}
+.aw .tr{display:inline-flex;gap:56px;padding-right:56px;animation:mq 38s linear infinite;font-size:clamp(17px,1.6vw,22px);font-weight:300}
+.aw .tr span b{font-weight:500;margin-right:10px}
+.aw:hover .tr{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* index */
+.sec{padding-top:clamp(64px,9vw,140px)}
+.shd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px 64px;align-items:end;margin-bottom:clamp(24px,3vw,44px)}
+.shd p{color:var(--mute);font-size:17px;max-width:46ch}
+.idx{border-top:1px solid var(--ink)}
+.idx a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) auto;gap:8px 40px;align-items:center;padding:clamp(18px,2.2vw,30px) 0;border-bottom:1px solid var(--line);transition:padding .35s,color .35s}
+.idx a .n{font-size:clamp(28px,4vw,60px);font-weight:300;letter-spacing:-.03em;line-height:1}
+.idx a .d{color:var(--mute);font-size:15.5px}
+.idx a .c{font-size:14px;color:var(--mute);white-space:nowrap}
+.idx a:hover{padding-left:18px;color:var(--bord)}
+.idx a:hover .d{color:var(--ink)}
+.idx a .th{display:none}
+.peek{position:fixed;left:0;top:0;width:min(30vw,420px);aspect-ratio:4/3;pointer-events:none;z-index:25;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .25s,transform .25s;overflow:hidden;background:var(--panel)}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.peek img{width:100%;height:100%;object-fit:cover}
+/* method stepper */
+.meth{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);gap:clamp(24px,4vw,72px);align-items:stretch}
+.meth .big{font-size:clamp(24px,2.4vw,34px);font-weight:300;line-height:1.3;letter-spacing:-.01em;text-wrap:balance}
+.tabs{display:grid;margin-top:32px;border-top:1px solid var(--ink)}
+.tab{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;text-align:left;padding:18px 0;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;position:relative}
+.tab b{font-weight:400;font-size:20px}
+.tab span{grid-column:2;color:var(--mute);font-size:15px}
+.tab i{font-style:normal;color:var(--mute);font-size:14px;padding-top:4px}
+.tab.on b{color:var(--bord)}
+.tab::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;background:var(--bord);width:0}
+.tab.on::after{animation:prog 5s linear forwards}
+.frame{position:relative;min-height:360px;background:#fff;overflow:hidden;cursor:zoom-in}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
+.frame img.on{opacity:1}
+.frame img.ct{object-fit:contain;padding:4%}
+/* carousel */
+.car{display:flex;gap:clamp(12px,1.6vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px;cursor:grab}
+.car::-webkit-scrollbar{display:none}
+.car figure{flex:0 0 auto;margin:0;scroll-snap-align:start;cursor:zoom-in}
+.car .ph{height:clamp(260px,44vw,560px);overflow:hidden;background:var(--panel)}
+.car img{height:100%;width:auto;max-width:none;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.car figure:hover img{transform:scale(1.035)}
+.cap2{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:14px;line-height:1.4}
+.cap2 span{color:var(--mute);text-align:right}
+.carbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px}
+.carbar .trk{flex:1;height:1px;background:var(--line);position:relative}
+.carbar .trk i{position:absolute;left:0;top:-1px;height:3px;background:var(--ink);width:20%}
+/* about teaser */
+.ab{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,5vw,88px);align-items:end}
+.ab .ph{background:var(--panel);overflow:hidden}
+.ab .ph img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(1) contrast(1.02);transition:filter .6s}
+.ab .ph:hover img{filter:grayscale(.3)}
+.ab .big{font-size:clamp(24px,2.6vw,38px);font-weight:300;line-height:1.28;letter-spacing:-.012em;text-wrap:balance}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px;border-top:1px solid var(--line);padding-top:20px;font-size:15px}
+.facts b{display:block;font-weight:400;font-size:clamp(26px,2.6vw,36px);letter-spacing:-.02em;line-height:1.1;color:var(--bord)}
+.facts span{color:var(--mute)}
+.tl{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--ink)}
+.tl li{display:grid;grid-template-columns:minmax(8.5em,auto) minmax(0,1fr);gap:4px 28px;padding:16px 0;border-bottom:1px solid var(--line)}
+.tl .y{color:var(--mute);font-size:14.5px;white-space:nowrap;padding-top:3px}
+.tl b{font-weight:500;font-size:17px;display:block}
+.tl em{font-style:normal;color:var(--bord)}
+.tl p{color:#4a4743;font-size:15px;margin-top:2px;max-width:62ch}
+.lbl{font-size:15px;font-weight:500;color:var(--mute);margin-top:44px;letter-spacing:0}
+.lnk{display:inline-flex;gap:10px;align-items:center;margin-top:28px;font-size:16px;border-bottom:1px solid var(--ink);padding-bottom:4px}
+.lnk:hover{color:var(--bord);border-color:var(--bord)}
+/* pages */
+.phead{padding-top:clamp(24px,4vw,64px);padding-bottom:clamp(36px,5vw,72px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 64px;align-items:end}
+.phead p{color:var(--mute);font-size:17px;max-width:44ch}
+.rows{display:grid;gap:clamp(44px,6vw,96px);padding-bottom:clamp(64px,8vw,120px)}
+.row{display:flex;gap:clamp(12px,1.6vw,24px);margin-inline:auto;width:100%}
+.row figure{margin:0;cursor:zoom-in}
+.row .ph{background:var(--panel);overflow:hidden}
+.row img{width:100%;height:auto;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.row figure:hover img{transform:scale(1.02)}
+.cap{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:14px;line-height:1.4}
+.cap span{color:var(--mute);text-align:right}
+.grp{display:grid;gap:clamp(36px,5vw,72px)}
+.ghead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px 64px;border-top:1px solid var(--ink);padding-top:22px;align-items:start}
+.ghead .pz{font-size:15px;color:var(--bord);font-weight:500}
+.ghead h2{font-size:clamp(28px,3.2vw,46px);margin-top:6px}
+.ghead p{font-size:16px;max-width:58ch}
+.ghead p+p{color:var(--mute);margin-top:10px;font-size:15px}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:-12px;margin-bottom:8px}
+.jump a{border:1px solid var(--stone);padding:8px 14px;font-size:14px}
+.awd .ghead .pz{display:inline-block;background:var(--bord);color:var(--bg);padding:9px 16px 8px;font-size:clamp(14px,1.25vw,18px);font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.awd .ghead h2{margin-top:16px}
+.jump a b{color:var(--bord);font-weight:600;margin-right:6px}
+.jump a:hover{border-color:var(--bord);color:var(--bord)}
+.next{border-top:1px solid var(--line);padding-top:28px;padding-bottom:clamp(48px,6vw,88px);display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;font-size:15px}
+.next a{font-size:clamp(28px,4vw,56px);font-weight:300;letter-spacing:-.03em}
+.next a:hover{color:var(--bord)}
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:32px clamp(32px,6vw,110px);padding-top:clamp(24px,4vw,64px);padding-bottom:clamp(64px,8vw,120px)}
+.about .ph{max-width:380px}
+.about .ph img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(1)}
+.about .lead{font-size:clamp(22px,2.3vw,32px);font-weight:300;line-height:1.32;letter-spacing:-.01em}
+.about .txt{display:grid;gap:18px;font-size:17px;max-width:60ch;margin-top:28px;color:#3a3836}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 32px;margin:36px 0 0;padding-top:28px;border-top:1px solid var(--line);font-size:15px}
+dt{color:var(--mute)}
+dd{margin:0}
+footer{background:var(--ink);color:var(--bg);padding-top:clamp(56px,7vw,110px);padding-bottom:32px;margin-top:clamp(64px,9vw,140px)}
+footer .k{color:#a29e97;font-size:15px;margin-bottom:16px}
+.mail{font-size:clamp(26px,5vw,76px);font-weight:300;letter-spacing:-.03em;line-height:1.05;overflow-wrap:anywhere;display:inline-block;transition:color .3s}
+.mail:hover{color:#d9a5b1}
+.fr{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:48px;padding-top:24px;border-top:1px solid #3d3c3a;font-size:15px}
+.soc{display:flex;gap:8px 28px;flex-wrap:wrap}
+.soc a,.soc button{background:none;border:0;border-bottom:1px solid #5a5856;padding:4px 0;cursor:pointer;color:var(--bg)}
+.soc a:hover,.soc button:hover{border-color:var(--bg)}
+.legal{color:#a29e97;font-size:13px}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:60;background:rgba(243,240,232,.98);display:none;grid-template-rows:auto minmax(0,1fr) auto}
+.lb.on{display:grid}
+.lb .br{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(4vw,18px);font-size:14px;color:var(--mute)}
+.lb .stage{display:grid;place-items:center;padding:0 max(4vw,18px);min-height:0}
+.lb .stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.lb button{background:none;border:0;font-size:15px;min-height:44px;min-width:44px;padding:0 8px;cursor:pointer}
+.lb .ctl{display:flex;gap:6px}
+/* cursor */
+.cur{position:fixed;left:0;top:0;z-index:70;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--bord);display:grid;place-items:center;transition:width .3s,height .3s,margin .3s,background .3s;opacity:0}
+.cur span{font-size:13px;color:#fff;opacity:0;transition:opacity .2s;letter-spacing:.02em}
+.cur.big{width:78px;height:78px;margin:-39px 0 0 -39px}
+.cur.big span{opacity:1}
+@media(pointer:fine){.cur{opacity:1}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--bord);color:#fff;padding:10px 18px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:80}
+.toast.on{opacity:1}
+@media(max-width:1000px){.sub{grid-template-columns:minmax(0,1fr) auto}.sub p.m{display:none}}
+@media(max-width:860px){.shd,.meth,.ab,.phead,.ghead,.about{grid-template-columns:minmax(0,1fr)}.idx a{grid-template-columns:minmax(0,1fr) auto}.idx a .d{grid-column:1/-1;grid-row:2}.frame{min-height:0;aspect-ratio:16/10}.ab .ph{max-width:300px}.peek{display:none}.idx a .th{display:block;grid-column:1/-1;aspect-ratio:16/7;overflow:hidden;margin-top:8px}.idx a .th img{width:100%;height:100%;object-fit:cover}}
+@media(max-width:520px){.tl li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.top nav{gap:0 18px;flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;padding-bottom:2px}.top nav::-webkit-scrollbar{display:none}.top nav a{font-size:14px;white-space:nowrap;flex:none}.top .wrap{padding-block:10px}.row{flex-direction:column}.row figure{flex:none!important}.show{height:58svh;min-height:320px}.facts{grid-template-columns:minmax(0,1fr)}.mono small{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.view.on,.word span{animation:none}.show img{transition:opacity .3s;transform:none!important}.aw .tr{animation:none}.bar.run,.tab.on::after{animation:none;width:100%}.row img,.car img{transition:none}}
+
+/* editorial */
+.mwb{display:flex;align-items:center;gap:8px;background:none;border:0;padding:6px 0;font-size:14.5px;font-weight:500;color:var(--ink);cursor:pointer}
+.mwb svg{width:11px;height:8px;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .3s}.mwb[aria-expanded=true] svg{transform:rotate(180deg)}.mwb:hover,.mwb.cur{color:var(--bord)}
+.mwp{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--ink);box-shadow:0 30px 60px rgba(37,37,37,.12);padding:26px max(4vw,18px) 32px;animation:fade .3s both}
+.mwp[hidden]{display:none}
+.mwk{font-family:"Instrument Serif",Georgia,serif;font-size:26px;color:var(--ink);margin-bottom:18px;display:flex;align-items:baseline;gap:14px}.mwk em{font-family:Jost,sans-serif;font-style:normal;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.mwg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.mwg a{display:block;color:var(--ink)}.mwg .ph{aspect-ratio:4/5;overflow:hidden;background:var(--panel)}.mwg img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.1,1),filter .4s}
+.mwg a:hover img{transform:scale(1.05)}.mwg b{display:block;font-weight:500;font-size:15px;margin-top:10px;line-height:1.2}.mwg span{font-size:12.5px;color:var(--mute)}.mwg i{font-style:normal;font-size:11.5px;color:var(--bord);letter-spacing:.1em;display:block;margin-top:2px}
+.mwg a[aria-current=page] b{color:var(--bord)}
+@media(max-width:1100px){.mwg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.mwg{grid-template-columns:repeat(2,minmax(0,1fr))}.mwp{max-height:calc(100vh - 110px);overflow:auto}.mwg .ph{aspect-ratio:4/3}}
+
+.ltoast{position:fixed;left:50%;bottom:28px;z-index:70;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);display:flex;align-items:center;gap:22px;padding:16px 46px 16px 20px;box-shadow:0 18px 50px rgba(0,0,0,.28);transition:opacity .45s,transform .45s cubic-bezier(.2,.7,.1,1);max-width:calc(100vw - 28px);overflow:hidden}
+.ltoast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.ltoast p{display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.25}.ltoast em{font-style:normal;color:var(--stone)}
+.ltoast svg{width:26px;height:26px;fill:none;stroke:var(--bg);stroke-width:1.4;flex:none}
+.ltoast div{display:flex;gap:8px}.ltoast div button{background:none;border:1.5px solid var(--bg);color:var(--bg);padding:9px 16px;font-size:14px;font-weight:500;cursor:pointer;letter-spacing:.03em}
+.ltoast div button:hover,.ltoast div button.on{background:var(--bord);border-color:var(--bord)}
+.ltoast .x{position:absolute;top:6px;right:8px;background:none;border:0;color:var(--stone);font-size:22px;cursor:pointer;min-width:36px;min-height:36px}
+.ltoast .tbar{position:absolute;left:0;bottom:0;height:3px;background:var(--bord);width:0}.ltoast.on .tbar{animation:prog 10s linear forwards}
+.lang.pulse{animation:lp 1.2s ease-in-out 4}@keyframes lp{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--bord) 25%,transparent)}}
+@media(max-width:640px){.ltoast{flex-direction:column;align-items:stretch;gap:12px;bottom:14px;width:calc(100vw - 28px)}.ltoast div button{flex:1}}
+
+@media(max-width:640px){.lsw{order:0!important;margin-left:auto}.lsw small{display:none}.mono{margin-right:0!important}}
+.lsw{order:3;display:flex;align-items:center;gap:10px}.lsw small{font-size:11.5px;line-height:1.3;color:var(--bord);text-align:right;letter-spacing:.02em;font-weight:500}
+.lang{display:flex;align-items:center;gap:4px;background:var(--bg);border:1.5px solid var(--bord);padding:3px 3px 3px 9px;cursor:pointer;font-size:14px;font-weight:600;letter-spacing:.08em;min-height:40px}.lang svg{width:17px;height:17px;fill:none;stroke:var(--bord);stroke-width:1.6;margin-right:4px}.lang span{padding:6px 11px;line-height:1;color:var(--bord);transition:background .2s,color .2s}.lang span.on{background:var(--bord);color:var(--bg)}.lang:hover span:not(.on){background:var(--panel)}
+.lsec{padding-top:clamp(8px,1.4vw,20px)!important;padding-bottom:clamp(40px,5vw,80px)!important}
+.ab.ab1{grid-template-columns:minmax(0,1fr)}
+.sf,.hi,.sig,.letter .k{font-family:"Instrument Serif",Georgia,serif}
+.sf{font-style:italic;font-size:1.25em;letter-spacing:0;color:var(--bord)}
+.mast{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--ink);padding:clamp(18px,2.4vw,30px) 0 10px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.mast span:first-child{color:var(--ink);font-weight:500}
+.word.pf{font-size:clamp(46px,11.5vw,200px);letter-spacing:-.05em;line-height:.85;margin:clamp(14px,2vw,26px) 0 0;margin-left:-.035em}
+.who{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(34px,5.4vw,88px);line-height:1;letter-spacing:-.01em;margin:clamp(6px,1vw,14px) 0 clamp(18px,2.4vw,32px)}.who em{color:var(--bord)}
+.word.pf span:nth-child(2){color:var(--bord)}
+.letter{border-top:1px solid var(--ink);padding-top:22px}
+.letter .k{font-style:italic;font-size:22px;color:var(--bord)}
+.lt{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,6vw,110px);margin-top:28px;align-items:start}
+.lph{margin:0;background:var(--panel)}.lph img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1)}
+.hi{font-size:clamp(46px,6vw,96px);line-height:1;letter-spacing:-.01em;margin-bottom:28px}
+.lt p:not(.hi):not(.sig){font-size:17px;max-width:60ch;margin-top:14px}
+.lt p.lede:not(.hi){font-size:clamp(21px,1.9vw,28px);font-weight:300;line-height:1.38;margin-top:0;max-width:34ch}
+.sig{font-style:italic;font-size:30px;margin-top:30px;color:var(--bord)}
+@media(max-width:860px){.lt{grid-template-columns:minmax(0,1fr)}.lph{max-width:260px}.mast span:nth-child(2){display:none}}
+</style>
+</head>
+<body>
+<header class="top pad" id="top"><div class="wrap">
+  <a class="mono" href="#inicio" aria-label="Inicio"><i>M</i><span><b>Juan Pablo Marchi</b><small>Artista visual 3D</small></span></a>
+  <div class="lsw"><small>Seleccioná idioma<br>Select language</small><button type="button" class="lang" id="lang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9s1.3-6.4 3.9-9z"/></svg><span data-l="es">ES</span><span data-l="en">EN</span></button></div>
+  <nav aria-label="Secciones">
+    <button type="button" class="mwb" id="mwb" aria-expanded="false" aria-controls="mwp"><span>Mis trabajos</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button><a href="#experiencia">Perfil</a><a href="#contacto" class="cta">Contacto</a>
+  </nav>
+</div>
+  <div class="mwp" id="mwp" hidden><div class="wrap"><p class="mwk">Mis trabajos <em>Elegí qué querés ver</em></p><div class="mwg" id="mwg"></div></div></div>
+</header>
+
+<main>
+<section class="view" id="v-inicio">
+  <div class="pad"><div class="wrap">
+    <div class="mast"><span>Edición 2026</span><span>Modelado 3D · Visualización · Diseño</span><span>La Plata, Argentina</span></div>
+    <h1 class="word pf" aria-label="Portafolio"><span>Porta</span><span>folio</span></h1>
+    <p class="who">Juan Pablo <em>Marchi</em></p>
+  </div></div>
+  <div class="pad"><div class="wrap sec lsec">
+    <div class="letter">
+      <p class="k">Perfil</p>
+      <div class="lt">
+        <figure class="lph"><img src="img/juan.jpg" alt="Retrato de Juan Pablo Marchi" loading="lazy"></figure>
+        <div>
+          <p class="hi">Hola, soy Juan.</p>
+          <p class="lede">Arquitecto en formación (FAU-UNLP) y modelador 3D. Trabajo a partir de planos técnicos: modelo cada pieza con sus medidas reales, la visualizo con realismo fotográfico y la documento para obra.</p>
+          <p class="sig">Juan Pablo Marchi</p>
+        </div>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="pad"><div class="wrap">
+    <div class="sub">
+      <p>Carpintería a medida, interiores, producto y concursos de arquitectura, modelados en 3D a partir de planos técnicos.</p>
+      <p class="m">Modelador 3D y renderista freelance · Arquitectura FAU-UNLP · La Plata, Argentina</p>
+      <div class="ctr"><button class="sbtn" id="sp" type="button" aria-label="Imagen anterior">←</button><button class="sbtn" id="sn" type="button" aria-label="Imagen siguiente">→</button></div>
+    </div>
+  </div></div>
+  <div class="show" id="show" aria-roledescription="presentación"><div class="cap"><div><b id="shT"></b><br><span id="shS"></span></div><span id="shN"></span></div><div class="bar" id="shB"></div></div>
+  <a class="aw" href="#concursos" aria-label="Ver concursos premiados"><div class="tr" id="awt"></div></a>
+
+  <div class="pad"><div class="wrap sec">
+    <div class="shd"><h2>Mis trabajos</h2><p>Elegí un área. Cada imagen parte de un modelo 3D o de un plano construido con medidas reales.</p></div>
+    <div class="idx" id="idx"></div>
+  </div></div>
+
+  <div class="pad"><div class="wrap sec">
+    <div class="meth">
+      <div>
+        <p class="big">Cada imagen está renderizada a partir de un modelo 3D construido en base a planos técnicos, para garantizar fidelidad al producto.</p>
+        <div class="tabs" id="tabs" role="tablist"></div>
+      </div>
+      <div class="frame" id="frame"></div>
+    </div>
+  </div></div>
+
+  <div class="pad"><div class="wrap sec">
+    <div class="shd"><h2>Selección</h2><p>Una muestra de distintos proyectos. Arrastrá o usá las flechas; cada imagen se abre en alta.</p></div>
+    <div class="car" id="car" tabindex="0" aria-label="Galería de renders seleccionados"></div>
+    <div class="carbar"><div class="trk"><i id="cpos"></i></div><div class="ctr" style="display:flex;gap:8px"><button class="sbtn" id="cp" type="button" aria-label="Anterior">←</button><button class="sbtn" id="cn" type="button" aria-label="Siguiente">→</button></div></div>
+  </div></div>
+
+  <div class="pad"><div class="wrap sec">
+    <div class="ab ab1">
+      <div>
+        <h2>Experiencia</h2>
+        <ol class="tl" id="tlh"></ol>
+        <a class="lnk" href="#experiencia">Experiencia, formación y herramientas →</a>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="view" id="v-page">
+  <div class="pad"><div class="wrap phead"><h1 id="pt"></h1><p id="pd"></p></div></div>
+  <div class="pad"><div class="wrap rows" id="rows"></div></div>
+  <div class="pad"><div class="wrap next" id="next"></div></div>
+</section>
+
+<section class="view" id="v-experiencia">
+  <div class="pad"><div class="wrap about">
+    <div class="ph"><img src="img/juan.jpg" alt="Retrato de Juan Pablo Marchi"></div>
+    <div>
+      <h1>Experiencia</h1>
+      <p class="lead" style="margin-top:28px">Artista visual 3D y arquitecto en formación (FAU-UNLP). Modelado de carpintería arquitectónica, mobiliario e interiores para proyectos residenciales en Estados Unidos, y visualización de propuestas premiadas en concursos nacionales.</p>
+      <h3 class="lbl">Experiencia profesional</h3>
+      <ol class="tl" id="tlx"></ol>
+      <h3 class="lbl">Concursos</h3>
+      <ol class="tl" id="tlc"></ol>
+      <h3 class="lbl">Formación e investigación</h3>
+      <ol class="tl" id="tlf"></ol>
+      <dl>
+        <dt>Software</dt><dd>SketchUp, Enscape, Lumion, Twinmotion, AutoCAD, Photoshop, QGIS</dd>
+        <dt>Diseño</dt><dd>Identidad visual, wayfinding y señalética, piezas para redes</dd>
+        <dt>Idiomas</dt><dd>Español nativo, inglés B1, portugués A2</dd>
+        <dt>Base</dt><dd>La Plata, Argentina</dd>
+      </dl>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<footer class="pad" id="contacto"><div class="wrap">
+  <p class="k">Contacto</p>
+  <a class="mail" href="mailto:marchijuanpablo@gmail.com">marchijuanpablo@gmail.com</a>
+  <div class="fr">
+    <div class="soc">
+      <a href="https://www.linkedin.com/in/juan-pablo-marchi-31482a292/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/juanmarchi.arq/" target="_blank" rel="noopener">Instagram</a>
+      <button type="button" id="copy">Copiar mail</button>
+    </div>
+    <span class="legal">© 2026 Juan Pablo Marchi · Todas las imágenes son renders de modelos 3D propios.</span>
+  </div>
+</div></footer>
+
+<div class="ltoast" id="ltoast" role="dialog" aria-label="Seleccioná idioma / Select language"><p><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9s1.3-6.4 3.9-9z"/></svg><span>Seleccioná idioma<br><em>Select language</em></span></p><div><button type="button" data-l="es">Español</button><button type="button" data-l="en">English</button></div><button type="button" class="x" aria-label="Cerrar">×</button><i class="tbar"></i></div>
+<div class="peek" id="peek"><img id="peekI" alt=""></div>
+<div class="cur" id="cur"><span>Ver</span></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+  <div class="br"><span id="lbn"></span><button type="button" id="lbx">Cerrar</button></div>
+  <div class="stage" id="stage"><img id="lbi" alt=""></div>
+  <div class="br"><span id="lbt"></span><div class="ctl"><button type="button" id="lbp" aria-label="Anterior">←</button><button type="button" id="lbnx" aria-label="Siguiente">→</button></div></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const D={"recepcion-lampara-lineal":[2400,1600,1536],"hall-doble-altura":[934,1164,467],"placard-arqueado":[1280,1936,640],"mueble-bajo-luz-lineal":[1314,1936,657],"bano-vanitory-flotante":[1254,1936,627],"cocina-comedor":[1464,1488,732],"cocina-colgantes":[1462,1510,731],"cocina-roble-marmol":[932,1442,466],"living-marmol-tv":[1474,1534,737],"dormitorio-placard-led":[922,1256,461],"biblioteca-estantes":[860,982,430],"cocina-isla-curva":[894,490,447],"dormitorio-cabecero":[928,1236,464],"aparador-nogal-dorado":[1672,941,1672],"aparador-nogal-tiradores":[862,550,431],"mueble-puertas-espiga":[2400,1600,1536],"biblioteca-empotrada":[866,580,433],"pin-shelf":[1226,1322,613],"lampara-mesa":[1964,1734,982],"bisagras-acero":[1098,1406,549],"bar-verde-roble":[2400,1350,2688],"bar-pasillo-vinos":[1920,1080,1920],"bar-barra-detalle":[1920,1080,1920],"cocina-negra":[2304,1296,2304],"cocina-blanca-colgantes":[2304,1296,2304],"cocina-blanca-nogal":[1920,1080,1920],"cocina-colgante-negro":[1920,1080,1920],"hall-escalera":[2400,1350,3072],"proceso-plano":[1754,1180,1754],"proceso-modelo":[2400,1350,1536],"modelo-biblioteca-arco":[2400,1350,2688],"modelo-mueble-explotado":[2304,1296,2304],"c-jujuy-1":[2400,991,2400],"c-jujuy-2":[2400,1003,2400],"c-jujuy-3":[2224,1104,2224],"c-jujuy-4":[1637,1041,1637],"c-iba-calle-1":[1620,1126,1620],"c-iba-calle-2":[1620,1198,1620],"c-iba-calle-3":[1620,643,1620],"c-iba-puesto-blanco":[1160,679,1160],"c-iba-puesto-bordo":[800,679,800],"c-iba-banco":[594,350,297],"c-iba-macetas-r":[312,350,156],"c-mir-aerea":[2400,693,2400],"c-mir-1":[1568,818,1568],"c-mir-2":[1567,818,1567],"c-mir-3":[1618,818,1618],"c-mir-4":[1982,832,1982],"c-mir-5":[1978,693,1978],"c-lu-pano":[2400,738,2400],"c-lu-1":[1663,934,1663],"c-lu-2":[1333,934,1333],"c-lu-3":[2080,1412,2080],"c-lu-4":[2076,1113,2076],"lamina-iba-puestos":[3600,2543,3600],"lamina-iba-mobiliario":[1280,904,1280],"lamina-iba-totems":[1280,904,1280],"c-iba-l6-1":[1594,669,1594],"c-iba-l6-2":[1602,669,1602],"c-iba-l6-3":[1568,669,1568],"c-iba-l7-1":[1592,661,1592],"c-iba-l7-2":[1917,661,1917],"c-iba-l7-3":[1242,661,1242],"c-jujuy-5":[1772,706,1772],"c-jujuy-aerea":[1199,692,1199],"c-jujuy-noche":[1199,731,1199],"c-jujuy-axo":[1965,1289,1965],"lamina-iba-che":[3600,2543,3600],"lamina-iba-plan":[3600,2543,3600],"lamina-jujuy-cortes":[3508,2480,3508],"d-namsan":[1536,1024,1536],"d-pulso-norte":[1080,1440,1080],"d-cafe-meridian":[900,1350,900],"d-marlin-bay":[1080,1440,1080],"d-el-desierto":[1536,1024,1536],"d-calzados-marchi":[1536,1024,1536],"d-cafeteria-miel":[1536,1024,1536],"d-el-desierto-sistema":[1562,1112,1562],"d-redes-desierto":[1491,1055,1491],"d-redes-marchi":[1491,1055,1491],"d-redes-miel":[1491,1055,1491],"k-roble-1":[2800,1575,2800],"k-roble-2":[2800,1575,2800],"k-roble-3":[2800,1575,2800],"k-roble-4":[2800,1575,2800],"k-azul-1":[2800,1575,2800],"k-azul-2":[2800,1575,2800],"k-nogal-1":[2800,1575,2800],"k-nogal-2":[2800,1575,2800],"k-nogal-3":[2800,1575,2800],"k-blanca-1":[2800,1575,2800],"k-blanca-2":[2800,1575,2800],"k-blanca-3":[2800,1575,2800],"k-blanca-4":[2800,1575,2800],"k-abierta-1":[2800,1575,2800],"k-abierta-2":[2800,1575,2800],"k-abierta-3":[2800,1575,2800],"cucheta-render":[1536,1024,1536],"cucheta-modelo":[2800,1575,2800],"biblio-render":[970,825,970],"biblio-modelo":[1930,1574,1930],"escritorio-render":[1536,1024,1536],"doble-1":[2800,1575,2800],"doble-2":[2800,1575,2800],"doble-3":[2800,1575,2800],"tv-nichos":[1536,1024,1536],"tv-varillas":[1536,1024,1536],"doc-ce-explotada": [943, 761, 943], "doc-ce-implantacion": [1802, 807, 1802], "doc-cv-axo": [1107, 770, 1107], "doc-cv-memoria": [1129, 810, 1129], "doc-poli-corte": [1342, 782, 1342], "doc-poli-despiece": [1120, 712, 1120], "doc-poli-fundaciones": [1338, 891, 1338], "doc-poli-planta": [1370, 981, 1370], "doc-ref-axo": [1181, 940, 1181], "doc-ref-bano": [1301, 1063, 1301], "doc-ref-bano-render": [642, 922, 642], "doc-ref-cocina-render": [1739, 1080, 1739], "doc-ref-demolicion": [1294, 1176, 1294], "doc-ref-desagues": [755, 633, 755], "doc-ref-electricas": [1065, 941, 1065], "doc-ref-existente": [1294, 1171, 1294], "doc-ref-lavadero-render": [1024, 576, 1024], "doc-ref-living": [1489, 1015, 1489], "doc-ref-living-render": [1229, 692, 1229], "doc-ref-planilla-1": [989, 756, 989], "doc-ref-planilla-2": [893, 752, 893], "doc-ref-planta": [1352, 1148, 1352], "doc-ref-suministro": [780, 632, 780], "doc-viv-carpinterias": [2800, 1089, 2800], "doc-viv-cortes": [2800, 1556, 2800], "doc-viv-electricidad": [2658, 1477, 2658], "doc-viv-fundaciones": [2126, 827, 2126], "doc-viv-pa": [633, 896, 633], "doc-viv-pb": [633, 896, 633], "doc-viv-render": [1024, 712, 1024], "doc-viv-replanteo-pa": [2800, 1089, 2800], "doc-viv-replanteo-pb": [2126, 827, 2126],"lampara-globo-travertino":[1254,1254,1254],"lampara-pie-arco":[1254,1254,1254],"lampara-hongo-humo":[1254,1254,1254],"aplique-alabastro":[1254,1254,1254]};
+const T={
+ "aparador-nogal-dorado":["Aparador de nogal","Herrajes dorados"],"lampara-mesa":["Lámpara de mesa","Fondo neutro"],"doc-ref-existente": ["Planta existente", "Preexistencia"], "doc-ref-demolicion": ["Demolición y construcción", "Planta"], "doc-ref-planta": ["Planta de propuesta", "Equipamiento y solados"], "doc-ref-axo": ["Axonometría de propuesta", "Vista general"], "doc-ref-living": ["Mueble de living", "Vista acotada"], "doc-ref-living-render": ["Living", "Render"], "doc-ref-bano": ["Baño", "Vistas acotadas"], "doc-ref-bano-render": ["Baño", "Render"], "doc-ref-suministro": ["Instalación de agua", "Suministro"], "doc-ref-desagues": ["Instalación sanitaria", "Desagües"], "doc-ref-electricas": ["Instalación eléctrica", "Bocas y circuitos"], "doc-ref-planilla-1": ["Planilla de carpinterías", "Ventanas"], "doc-ref-planilla-2": ["Planilla de carpinterías", "Puerta ventana y mampara"], "doc-ref-cocina-render": ["Isla y comedor", "Render"], "doc-ref-lavadero-render": ["Cocina y lavadero", "Render"], "doc-viv-render": ["Fachada", "Render"], "doc-viv-pb": ["Planta baja", "Anteproyecto"], "doc-viv-pa": ["Planta alta", "Anteproyecto"], "doc-viv-fundaciones": ["Replanteo de fundaciones", "Esc. 1:50"], "doc-viv-replanteo-pb": ["Replanteo de muros, planta baja", "Esc. 1:50"], "doc-viv-replanteo-pa": ["Replanteo de muros, planta alta", "Esc. 1:50"], "doc-viv-cortes": ["Cortes constructivos y detalles", "Esc. 1:50"], "doc-viv-electricidad": ["Electricidad y locales húmedos", "Esc. 1:25"], "doc-viv-carpinterias": ["Planilla de carpinterías", "Esc. 1:50"], "doc-poli-planta": ["Planta", "Documentación"], "doc-poli-corte": ["Corte", "Documentación"], "doc-poli-fundaciones": ["Planta de fundaciones", "Estructura"], "doc-poli-despiece": ["Catálogo de paneles", "Despiece"], "doc-cv-axo": ["Axonometría del conjunto", "Inserción urbana"], "doc-cv-memoria": ["Memoria gráfica descriptiva", "Circulación y climatización"], "doc-ce-explotada": ["Axonometría explotada", "Sistema constructivo"], "doc-ce-implantacion": ["Implantación", "Axonometría"],"lampara-globo-travertino":["Lámpara de mesa","Globo opal, latón y base de travertino"],"lampara-pie-arco":["Lámpara de pie en arco","Acero negro y difusor opal"],"lampara-hongo-humo":["Lámpara de mesa","Vidrio ahumado y metal satinado"],"aplique-alabastro":["Aplique de pared","Alabastro y latón cepillado"],"aparador-nogal-tiradores":["Aparador de nogal","Tiradores circulares"],"mueble-puertas-espiga":["Mueble con puertas en espiga","Fondo neutro"],"bisagras-acero":["Bisagras de acero","Fondo neutro"],"pin-shelf":["PIN SHELF","Soporte de estante"],
+ "modelo-biblioteca-arco":["Biblioteca con nicho en arco","Modelo para fabricación"],"modelo-mueble-explotado":["Mueble en explotada","Despiece de módulos"],"biblioteca-empotrada":["Biblioteca empotrada","Render"],"placard-arqueado":["Placard en arco y banco","Render"],"mueble-bajo-luz-lineal":["Mueble bajo con luz lineal","Render"],"dormitorio-placard-led":["Placard con perfiles LED","Render"],"cocina-roble-marmol":["Cocina de roble","Render"],"living-marmol-tv":["Mueble de TV y mármol","Render"],"biblioteca-estantes":["Estantería con luz integrada","Render"],
+ "bar-verde-roble":["Bar","Roble y laca verde"],"bar-pasillo-vinos":["Bar","Pasillo de cava"],"bar-barra-detalle":["Bar","Barra y estantería"],"cocina-negra":["Cocina negra","Residencial"],"cocina-blanca-colgantes":["Cocina abierta","Residencial"],"cocina-colgante-negro":["Cocina con lámpara de varillas","Residencial"],"hall-escalera":["Hall y escalera","Residencial"],"cocina-comedor":["Cocina y comedor","Residencial"],"cocina-colgantes":["Cocina con colgantes","Residencial"],"bano-vanitory-flotante":["Baño","Vanitory flotante"],"dormitorio-cabecero":["Dormitorio","Cabecero iluminado"],"hall-doble-altura":["Hall de doble altura","Comercial"],"recepcion-lampara-lineal":["Recepción","Comercial"],"cocina-isla-curva":["Isla curva","Residencial"],"cocina-blanca-nogal":["Cocina blanca y nogal","Residencial"],"c-iba-calle-1": ["Peatonal con puesto y macetas", "Identidad BA"], "c-iba-calle-2": ["Elementos urbanos en la vereda", "Identidad BA"], "c-iba-calle-3": ["Florida y Roque Sáenz Peña", "Identidad BA"], "c-iba-puesto-blanco": ["Puestos comerciales", "Producto urbano"], "c-iba-puesto-bordo": ["Puesto de café", "Producto urbano"], "c-iba-banco": ["Banco lineal", "Producto urbano"], "c-iba-macetas-r": ["Macetas", "Producto urbano"], "lamina-iba-puestos": ["Lámina técnica: puestos", "Plantas, vistas y cortes"], "lamina-iba-mobiliario": ["Lámina técnica: bancos y macetas", "Plantas, vistas y cortes"], "lamina-iba-totems": ["Lámina técnica: tótems y señalética", "Plantas, vistas y cortes"], "c-mir-aerea": ["Vista aérea del frente costero", "Miramar"], "c-mir-1": ["Mirador en los médanos", "Miramar"], "c-mir-2": ["Bulevar arbolado", "Miramar"], "c-mir-3": ["Paseo peatonal", "Miramar"], "c-mir-4": ["Arroyo y pasarela", "Miramar"], "c-mir-5": ["Parque de humedales", "Miramar"], "c-jujuy-1": ["Nueva cubierta de la ex terminal", "Jujuy"], "c-jujuy-2": ["Plaza cubierta", "Jujuy"], "c-jujuy-3": ["Galería en altura", "Jujuy"], "c-jujuy-4": ["Patio interior", "Jujuy"], "c-lu-pano": ["Eje hacia la Basílica", "Luján"], "c-lu-1": ["Paseo del río", "Luján"], "c-lu-2": ["Paseo peatonal", "Luján"], "c-lu-3": ["Plaza cubierta", "Luján"], "c-lu-4": ["Plaza y recova", "Luján"],"c-iba-l6-1": ["Lavalle y Florida", "Identidad BA"], "c-iba-l6-2": ["Florida y Corrientes", "Identidad BA"], "c-iba-l6-3": ["Av. Roque Sáenz Peña", "Identidad BA"], "c-iba-l7-1": ["Tótem de información", "Wayfinding"], "c-iba-l7-2": ["Plazoleta Juvenilia", "Identidad BA"], "c-iba-l7-3": ["Calle nivelada", "Identidad BA"], "c-jujuy-5": ["Patio con escalera", "Jujuy"], "c-jujuy-aerea": ["Vista aérea", "Jujuy"], "c-jujuy-noche": ["Plaza de noche", "Jujuy"], "c-jujuy-axo": ["Axonometría del conjunto", "Jujuy"], "lamina-iba-che": ["Lámina: identidad Che!", "Sistema gráfico"], "lamina-iba-plan": ["Lámina: implantación", "Plantas y vistas"], "lamina-jujuy-cortes": ["Lámina: cortes e interiores", "Jujuy"], "d-namsan": ["Directorio de sala", "Señalética"], "d-pulso-norte": ["Guía de planta, gimnasio", "Wayfinding"], "d-cafe-meridian": ["Plano de mesas, patio gastronómico", "Wayfinding"], "d-marlin-bay": ["Plan de evacuación, reserva costera", "Señalética"], "d-el-desierto": ["Pizzas El Desierto", "Identidad y packaging"], "d-el-desierto-sistema": ["Pizzas El Desierto", "Sistema gráfico"], "d-calzados-marchi": ["Calzados Marchi", "Identidad y local"], "d-cafeteria-miel": ["Cafetería Miel", "Identidad y local"], "d-redes-desierto": ["Pizzas El Desierto", "Redes sociales"], "d-redes-marchi": ["Calzados Marchi", "Redes sociales"], "d-redes-miel": ["Cafetería Miel", "Redes sociales"],"k-roble-1": ["Cocina de roble y granito", "Render"], "k-roble-2": ["Cocina de roble y granito", "Render"], "k-roble-3": ["Cocina de roble y granito", "Render"], "k-roble-4": ["Cocina de roble y granito", "Render"], "k-azul-1": ["Cocina azul y roble claro", "Render"], "k-azul-2": ["Cocina azul y roble claro", "Render"], "k-nogal-1": ["Cocina con isla de nogal", "Render"], "k-nogal-2": ["Cocina con isla de nogal", "Render"], "k-nogal-3": ["Cocina con isla de nogal", "Render"], "k-blanca-1": ["Cocina blanca con dos islas", "Render"], "k-blanca-2": ["Cocina blanca con dos islas", "Render"], "k-blanca-3": ["Cocina blanca con dos islas", "Render"], "k-blanca-4": ["Cocina blanca con dos islas", "Render"], "k-abierta-1": ["Cocina abierta", "Render"], "k-abierta-2": ["Cocina abierta", "Render"], "k-abierta-3": ["Cocina abierta", "Render"], "doble-1": ["Doble altura con balcón curvo", "Modelo 3D"], "doble-2": ["Doble altura con balcón curvo", "Modelo 3D"], "doble-3": ["Doble altura con balcón curvo", "Modelo 3D"], "cucheta-modelo": ["Cuchetas a medida", "Modelo 3D"], "cucheta-render": ["Cuchetas a medida", "Render"], "biblio-modelo": ["Biblioteca con arco", "Modelo 3D"], "biblio-render": ["Biblioteca con arco", "Render"], "escritorio-render": ["Escritorio empotrado", "Render"], "tv-nichos": ["Mueble de TV con nichos iluminados", "Render"], "tv-varillas": ["Mueble de TV con panel de varillas", "Render"], "proceso-modelo": ["Cocina con isla de nogal", "Modelo 3D"]
+};
+const P=[
+ {id:'producto',t:'Producto',s:'Mobiliario, iluminación y herrajes',cover:'lampara-mesa',d:'Piezas aisladas sobre fondo neutro, modeladas desde sus fichas técnicas.',
+  rows:[['aparador-nogal-dorado'],['lampara-globo-travertino','lampara-hongo-humo','aplique-alabastro'],['lampara-mesa','lampara-pie-arco','bisagras-acero'],['mueble-puertas-espiga'],['pin-shelf','aparador-nogal-tiradores']]},
+ {id:'carpinteria',t:'Carpintería',s:'Muebles empotrados y a medida',cover:'cucheta-render',d:'Carpintería modelada módulo por módulo: del modelo 3D, base para fabricar, al render final.',
+  groups:[
+   {id:'cuchetas',pz:'Residencial',h:'Cuchetas a medida',p:'Dormitorio con cuchetas empotradas, escalera central, nichos y cajoneras.',rows:[['cucheta-modelo','cucheta-render']]},
+   {id:'biblioteca',pz:'Mobiliario',h:'Biblioteca con nicho en arco',p:'Pieza aislada en roble, del modelo 3D al render, y su versión empotrada con despiece de módulos.',rows:[['biblio-modelo','biblio-render'],['modelo-biblioteca-arco','modelo-mueble-explotado']]},
+   {id:'tv',pz:'Residencial',h:'Muebles de TV',p:'Dos soluciones en roble: nichos redondeados con luz integrada y panel de varillas con mesada de piedra.',rows:[['tv-nichos','tv-varillas'],['living-marmol-tv']]},
+   {id:'escritorio',pz:'Residencial',h:'Escritorio empotrado',p:'Escritorio con estantes superiores, cajonera y luz bajo alacena.',rows:[['escritorio-render']]},
+   {id:'placares',pz:'Residencial',h:'Placares y bibliotecas',p:'Placares, bibliotecas y muebles bajos con iluminación lineal.',rows:[['placard-arqueado','mueble-bajo-luz-lineal'],['biblioteca-empotrada'],['dormitorio-placard-led','cocina-roble-marmol'],['biblioteca-estantes']]}
+  ]},
+ {id:'interiores',t:'Interiores',s:'Cocinas, residencial y gastronomía',cover:'k-roble-1',d:'Proyectos residenciales y gastronómicos, con la luz natural y artificial resueltas.',
+  groups:[
+   {id:'roble',pz:'Residencial',h:'Cocina de roble y granito negro',p:'Cocina en roble con isla de granito, colgantes lineales y cocina profesional.',rows:[['k-roble-1'],['k-roble-2','k-roble-3'],['k-roble-4']]},
+   {id:'nogal',pz:'Residencial',h:'Cocina blanca con isla de nogal',p:'Alacenas blancas con molduras, isla de nogal y grifería dorada, del modelo 3D al render.',rows:[['k-nogal-1'],['k-nogal-2','k-nogal-3'],['proceso-modelo','cocina-blanca-nogal'],['cocina-colgante-negro']]},
+   {id:'blanca',pz:'Residencial',h:'Cocina blanca con dos islas',p:'Cocina amplia con dos islas de mármol, campana revestida y colgantes de bronce.',rows:[['k-blanca-2'],['k-blanca-1','k-blanca-3'],['k-blanca-4']]},
+   {id:'abierta',pz:'Residencial',h:'Cocina abierta con colgantes',p:'Cocina integrada al comedor y al living, con isla de mármol y colgantes de vidrio.',rows:[['k-abierta-2'],['k-abierta-1','k-abierta-3'],['cocina-blanca-colgantes']]},
+   {id:'azul',pz:'Residencial',h:'Cocina azul y roble claro',p:'Muebles bajos azul profundo, alacenas de roble claro y mesada de mármol.',rows:[['k-azul-2'],['k-azul-1']]},
+   {id:'doble',pz:'Residencial',h:'Doble altura con balcón curvo',p:'Modelo 3D de arquitectura interior: estar en doble altura, balcón curvo y cielorraso con vigas.',rows:[['doble-1'],['doble-2','doble-3']]},
+   {id:'bar',pz:'Gastronomía',h:'Bar de roble y laca verde',p:'Barra de roble, paneles verdes con luz lineal y cava.',rows:[['bar-verde-roble'],['bar-pasillo-vinos','bar-barra-detalle']]},
+   {id:'otros',pz:'Selección',h:'Otros interiores',p:'Cocinas, baños, dormitorios y espacios comerciales.',rows:[['cocina-negra'],['hall-escalera'],['cocina-comedor','cocina-colgantes'],['bano-vanitory-flotante','dormitorio-cabecero','hall-doble-altura'],['recepcion-lampara-lineal'],['cocina-isla-curva']]}
+  ]},
+ {id:'documentacion',t:'Documentación técnica',s:'Planos ejecutivos, legajos de obra y detalles',cover:'doc-ref-axo',d:'Documentación técnica de obra: plantas, cortes, instalaciones, detalles y planillas, dibujados para construir.',
+  groups:[
+   {id:'reforma',pz:'Legajo ejecutivo',h:'Reforma de departamento',p:'Reforma integral de un departamento: preexistencia, demolición, propuesta, instalaciones, planillas de carpinterías y vistas acotadas, cada una con su render.',rows:[['doc-ref-existente','doc-ref-demolicion'],['doc-ref-planta','doc-ref-axo'],['doc-ref-living','doc-ref-living-render'],['doc-ref-bano','doc-ref-bano-render'],['doc-ref-suministro','doc-ref-desagues','doc-ref-electricas'],['doc-ref-planilla-1','doc-ref-planilla-2'],['doc-ref-cocina-render','doc-ref-lavadero-render']]},
+   {id:'vivienda',pz:'Legajo de obra',h:'Vivienda unifamiliar',p:'Del anteproyecto al legajo: replanteo de fundaciones y muros, cortes constructivos con detalles, electricidad y planilla de carpinterías.',rows:[['doc-viv-render','doc-viv-pb','doc-viv-pa'],['doc-viv-fundaciones'],['doc-viv-replanteo-pb'],['doc-viv-replanteo-pa'],['doc-viv-cortes'],['doc-viv-electricidad'],['doc-viv-carpinterias']]},
+   {id:'polideportivo',pz:'Proyecto académico',h:'Polideportivo',p:'Planta, corte, planta de fundaciones y catálogo de paneles de fachada con su despiece.',rows:[['doc-poli-planta','doc-poli-corte'],['doc-poli-fundaciones','doc-poli-despiece']]},
+   {id:'altura',pz:'Proyecto académico',h:'Vivienda en altura',p:'Axonometría del conjunto en su contexto y memoria gráfica de circulaciones y climatización.',rows:[['doc-cv-axo','doc-cv-memoria']]},
+   {id:'escenico',pz:'Proyecto académico',h:'Centro escénico polivalente',p:'Axonometría explotada del sistema constructivo e implantación en el sitio.',rows:[['doc-ce-explotada','doc-ce-implantacion']]}
+  ]}
+];
+
+const CONC={id:'concursos',t:'Concursos premiados',d:'Junto a OPM+ Atelier. Modelado 3D y renders de elaboración propia para cuatro propuestas premiadas en concursos nacionales.',
+ groups:[
+  {id:'identidad-ba',pz:'1er premio · 2026',h:'Identidad BA',y:'2026',p:'Concurso nacional de anteproyectos vinculante: diseño de elementos urbanos para el Microcentro de Buenos Aires (SCA, FADEA). Puestos comerciales, bancos, macetas y tótems diseñados como producto, con planos técnicos de cada pieza.',
+   rows:[['c-iba-calle-1','c-iba-calle-2'],['c-iba-l6-2'],['c-iba-puesto-blanco','c-iba-puesto-bordo'],['c-iba-l6-1','c-iba-l6-3'],['c-iba-l7-2'],['c-iba-l7-1','c-iba-l7-3'],['c-iba-banco','c-iba-macetas-r'],['c-iba-calle-3'],['lamina-iba-puestos'],['lamina-iba-mobiliario','lamina-iba-totems'],['lamina-iba-plan']]},
+  {id:'miramar',pz:'1er premio',h:'Frente Costero de Miramar',y:'',p:'Concurso nacional de ideas rectoras y master plan (CAPBA Distrito IX, Municipalidad de General Alvarado, FADEA).',
+   rows:[['c-mir-aerea'],['c-mir-1','c-mir-2'],['c-mir-4','c-mir-5'],['c-mir-3']]},
+  {id:'jujuy',pz:'1ra mención',h:'Ex Terminal de Ómnibus de Jujuy',y:'',p:'Concurso nacional de anteproyectos para la refuncionalización de la ex terminal y su entorno (COPAUJ, FADEA).',
+   rows:[['c-jujuy-1'],['c-jujuy-2'],['c-jujuy-aerea','c-jujuy-noche'],['c-jujuy-3'],['c-jujuy-4','c-jujuy-5'],['c-jujuy-axo'],['lamina-jujuy-cortes']]},
+  {id:'lujan',pz:'2do premio',h:'Acceso a la ciudad de Luján',y:'',p:'Concurso provincial de ideas para la puesta en valor del acceso a la ciudad (Municipio de Luján, CAUBA).',
+   rows:[['c-lu-pano'],['c-lu-1','c-lu-2'],['c-lu-3','c-lu-4']]}
+ ]};
+
+const DZ={id:'diseno',t:'Diseño',d:'Wayfinding, señalética, identidad visual y piezas para redes: el mismo criterio de orden y fidelidad, aplicado a la gráfica.',
+ groups:[
+  {id:'wayfinding',pz:'Wayfinding y señalética',h:'Orientar en el espacio',p:'Directorios, guías de planta y planos de evacuación pensados para leerse de un vistazo, con jerarquía clara y pictogramas.',
+   rows:[['d-namsan'],['d-pulso-norte','d-cafe-meridian','d-marlin-bay'],['lamina-iba-totems']]},
+  {id:'identidad',pz:'Identidad visual',h:'Marcas completas',p:'Logo, paleta, tipografía, packaging, papelería y aplicación en el local, resueltos como un sistema.',
+   rows:[['d-el-desierto'],['d-calzados-marchi','d-cafeteria-miel'],['d-el-desierto-sistema'],['lamina-iba-che']]},
+  {id:'redes',pz:'Redes sociales',h:'Piezas para redes',p:'Posteos, historias e íconos destacados que extienden cada identidad al feed.',
+   rows:[['d-redes-desierto'],['d-redes-marchi','d-redes-miel']]}
+ ]};
+const STEPS=[['proceso-plano','Plano técnico','Vistas acotadas'],['proceso-modelo','Modelo 3D','Geometría exacta'],['cocina-blanca-nogal','Render final','Materiales y luz']];
+
+const EXP=[['2025 – hoy','Modelador 3D','Gabriel Verdino Studio · remoto','Desarrollo y revisión de modelos 3D de alta precisión de carpintería arquitectónica, mobiliario a medida e interiores para proyectos residenciales en Miami y California.'],
+ ['2023 – hoy','Modelado 3D, visualización y documentación','Proyectos de arquitectura e interiores','Modelos 3D, renders, recorridos y documentación técnica para arquitectura, interiorismo y carpintería.'],
+ ['Nov 2024 – Feb 2025','Dibujante CAD y modelador 3D','VS Arquitectura · contrato temporal','Legajo de obra y representación gráfica para la presentación del proyecto.']];
+const CON=[['2026','1er premio · Identidad BA','Junto a OPM+ Atelier','Concurso nacional vinculante de elementos urbanos para el Microcentro (SCA, FADEA).'],
+ ['','1er premio · Frente Costero de Miramar','Junto a OPM+ Atelier','Concurso nacional de ideas rectoras y master plan (CAPBA IX, FADEA).'],
+ ['','1ra mención · Ex Terminal de Jujuy','Junto a OPM+ Atelier','Concurso nacional de anteproyectos (COPAUJ, FADEA).'],
+ ['','2do premio · Acceso a Luján','Junto a OPM+ Atelier','Concurso provincial de ideas (Municipio de Luján, CAUBA).']];
+const EDU=[['2021 – hoy','Arquitectura y Urbanismo','FAU-UNLP','Cursada completa; cuatro finales pendientes.'],
+ ['2025 – 2026','Beca EVC-CIN','CIUT, FAU-UNLP','Beca de Estímulo a las Vocaciones Científicas, por concurso.'],
+ ['Oct 2026','33ª Jornadas de Jóvenes Investigadores AUGM','UFRGS, Porto Alegre','Embajador de la UNLP, movilidad financiada por la universidad.'],
+ ['2024 – 2025','Pasantía de investigación rentada','CIUT, FAU-UNLP','Seleccionado por concurso.']];
+const tlH=L=>L.map(([y,t,o,d])=>`<li><span class="y">${esc(y)}</span><div><b>${esc(t)}</b><em>${esc(o)}</em><p>${esc(d)}</p></div></li>`).join('');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tt=f=>T[f]||['',''];
+const cap=(a,b,c='cap')=>`<div class="${c}">${esc(a)}<span>${esc(b)}</span></div>`;
+const SECS=[...P,{id:'concursos',t:'Concursos premiados',s:'Identidad BA, Miramar, Jujuy y Luján',cover:'c-iba-calle-2',n:4,u:'premios'},{id:'diseno',t:'Diseño',s:'Identidad, wayfinding y redes',cover:'d-el-desierto',n:DZ.groups.reduce((a,g)=>a+g.rows.flat().length,0),u:'piezas'}];
+// slideshow
+const SH=['k-roble-1','bar-verde-roble','k-blanca-2','c-jujuy-1','k-nogal-1','tv-nichos','c-iba-calle-2','k-abierta-2','aparador-nogal-dorado'];
+const SHC={'k-roble-1':'Interiores · Residencial','k-blanca-2':'Interiores · Residencial','k-nogal-1':'Interiores · Residencial','k-abierta-2':'Interiores · Residencial','tv-nichos':'Carpintería','c-jujuy-1':'Concurso · 1ra mención','c-iba-calle-2':'Concurso · 1er premio','c-lu-pano':'Concurso · 2do premio','aparador-nogal-dorado':'Producto'};
+const show=$('show');
+show.insertAdjacentHTML('afterbegin',SH.map((f,i)=>`<img src="img/${f}.jpg" alt="${esc(tt(f)[0])}" ${i?'loading="lazy"':'fetchpriority="high"'}>`).join(''));
+const shI=[...show.querySelectorAll('img')];let si=0,shTimer=null;
+const shGo=i=>{shI[si].classList.remove('on');si=(i+SH.length)%SH.length;shI[si].classList.add('on');const f=SH[si];$('shT').textContent=tt(f)[0];$('shS').textContent=SHC[f]||tt(f)[1];$('shN').textContent=(si+1)+' / '+SH.length;const b=$('shB');b.classList.remove('run');void b.offsetWidth;b.classList.add('run');clearTimeout(shTimer);if(!RM)shTimer=setTimeout(()=>shGo(si+1),6000)};
+shGo(0);
+$('sp').onclick=()=>shGo(si-1);$('sn').onclick=()=>shGo(si+1);
+show.addEventListener('click',()=>openList(SH,si));show.dataset.cur='1';
+// awards marquee
+const AW=[['1er premio','Identidad BA 2026'],['1er premio','Frente Costero de Miramar'],['1ra mención','Ex Terminal de Jujuy'],['2do premio','Acceso a Luján']];
+const awh=AW.map(([a,b])=>`<span><b>${esc(a)}</b>${esc(b)}</span>`).join('');
+$('awt').innerHTML=awh+awh+awh+awh;
+// work index with hover preview
+document.getElementById('tlh').innerHTML=tlH(EXP);document.getElementById('tlx').innerHTML=tlH(EXP);document.getElementById('tlc').innerHTML=tlH(CON);document.getElementById('tlf').innerHTML=tlH(EDU);
+$('idx').innerHTML=SECS.map(p=>{const n=p.n||(p.rows||p.groups.flatMap(g=>g.rows)).flat().length,u=p.u||'imágenes';return `<a href="#${p.id}" data-img="${p.cover}"><span class="n">${esc(p.t)}</span><span class="d">${esc(p.s)}</span><span class="c">${n} ${u}</span><span class="th"><img src="img/s/${p.cover}.jpg" alt="" loading="lazy"></span></a>`}).join('');
+$('mwg').innerHTML=SECS.map((p,k)=>{const n=p.n||(p.rows||p.groups.flatMap(g=>g.rows)).flat().length,u=p.u||'imágenes';return `<a href="#${p.id}"><div class="ph"><img src="img/s/${p.cover}.jpg" alt="" loading="lazy"></div><i>0${k+1}</i><b>${esc(p.t)}</b><span>${n} ${u}</span></a>`}).join('');
+const mwb=$('mwb'),mwp=$('mwp');const mwSet=o=>{mwp.hidden=!o;mwb.setAttribute('aria-expanded',o)};
+mwb.addEventListener('click',e=>{e.stopPropagation();mwSet(mwp.hidden)});
+document.addEventListener('click',e=>{if(!mwp.hidden&&!e.target.closest('#mwp'))mwSet(false)});
+mwp.addEventListener('click',e=>{if(e.target.closest('a'))mwSet(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mwp.hidden){mwSet(false);mwb.focus()}});
+const peek=$('peek'),peekI=$('peekI');let px=0,py=0,qx=0,qy=0;
+$('idx').addEventListener('mouseover',e=>{const a=e.target.closest('a[data-img]');if(!a)return;peekI.src='img/s/'+a.dataset.img+'.jpg';peek.classList.add('on')});
+$('idx').addEventListener('mouseleave',()=>peek.classList.remove('on'));
+// method stepper
+const MS=[['proceso-plano','Plano técnico','Plantas, vistas y cortes acotados son la base del modelo.'],['cucheta-modelo','Modelo 3D','Geometría exacta de cada módulo, herraje y terminación.'],['cucheta-render','Render final','Materiales, luz y encuadre fotográfico.']];
+$('tabs').innerHTML=MS.map(([f,a,b],i)=>`<button class="tab" role="tab" type="button" data-i="${i}"><i>${i+1}</i><b>${esc(a)}</b><span>${esc(b)}</span></button>`).join('');
+$('frame').innerHTML=MS.map(([f,a],i)=>`<img src="img/${f}.jpg" alt="${esc(a)}"${i?'':' class="ct"'}>`).join('');
+const tabs=[...document.querySelectorAll('.tab')],fims=[...$('frame').querySelectorAll('img')];let mi=0,mT=null;
+const mGo=i=>{mi=i%MS.length;tabs.forEach((t,k)=>{t.classList.toggle('on',k===mi);t.setAttribute('aria-selected',k===mi)});fims.forEach((m,k)=>m.classList.toggle('on',k===mi));tabs[mi].classList.remove('on');void tabs[mi].offsetWidth;tabs[mi].classList.add('on');clearTimeout(mT);if(!RM)mT=setTimeout(()=>mGo(mi+1),5000)};
+mGo(0);
+$('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)mGo(+t.dataset.i)});
+$('frame').addEventListener('click',()=>openList(MS.map(m=>m[0]),mi));$('frame').dataset.cur='1';
+// carousel
+const CS=['cucheta-render','k-roble-3','lampara-hongo-humo','tv-varillas','k-blanca-1','c-iba-puesto-bordo','biblio-render','k-azul-2','mueble-puertas-espiga','c-mir-1','escritorio-render','aplique-alabastro','bar-barra-detalle','k-nogal-2','c-jujuy-noche','d-el-desierto'];
+const car=$('car');
+car.innerHTML=CS.map((f,i)=>`<figure data-f="${f}" data-t="${esc(tt(f)[0])}" tabindex="0"><div class="ph" style="aspect-ratio:${D[f][0]}/${D[f][1]}"><img src="img/s/${f}.jpg" alt="${esc(tt(f)[0])}" ${i>3?'loading="lazy"':''} draggable="false"></div>${cap(tt(f)[0],tt(f)[1],'cap2')}</figure>`).join('');
+const cstep=d=>car.scrollBy({left:d*car.clientWidth*.7,behavior:RM?'auto':'smooth'});
+$('cp').onclick=()=>cstep(-1);$('cn').onclick=()=>cstep(1);
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){cstep(1);e.preventDefault()}if(e.key==='ArrowLeft'){cstep(-1);e.preventDefault()}});
+const cpos=()=>{const m=car.scrollWidth-car.clientWidth;const w=Math.max(.12,car.clientWidth/car.scrollWidth);$('cpos').style.width=(w*100)+'%';$('cpos').style.left=(m>0?car.scrollLeft/m*(1-w)*100:0)+'%'};
+car.addEventListener('scroll',cpos,{passive:true});const cro=new ResizeObserver(cpos);cro.observe(car);
+let dx=null,sl=0,moved=false;
+car.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dx=e.clientX;sl=car.scrollLeft;moved=false;car.style.scrollSnapType='none'});
+window.addEventListener('pointermove',e=>{if(dx===null)return;const d=e.clientX-dx;if(Math.abs(d)>5)moved=true;car.scrollLeft=sl-d});
+window.addEventListener('pointerup',()=>{if(dx===null)return;dx=null;car.style.scrollSnapType=''});
+car.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+// pages
+const K=1.7,MAXW=1440,GAP=24;
+const rowHTML=r=>{
+  const ar=r.map(f=>D[f][0]/D[f][1]);const sum=ar.reduce((a,b)=>a+b,0);
+  const hmax=Math.min(...r.map((f,i)=>K*D[f][2]/ar[i]));
+  const w=Math.min(MAXW,Math.round(hmax*sum+(r.length-1)*GAP));
+  return `<div class="row" style="max-width:${w}px">${r.map((f,i)=>{const [a,b]=tt(f);return `<figure data-f="${f}" data-t="${esc(a)}" tabindex="0" style="flex:${ar[i].toFixed(4)} 1 0"><div class="ph" style="aspect-ratio:${D[f][0]}/${D[f][1]}"><img src="img/${f}.jpg" alt="${esc(a)}" loading="lazy" decoding="async" width="${D[f][0]}" height="${D[f][1]}"></div>${cap(a,b)}</figure>`}).join('')}</div>`};
+const nextOf=id=>{const i=SECS.findIndex(s=>s.id===id);const n=SECS[(i+1)%SECS.length];return `<span style="color:var(--mute)">Siguiente</span><a href="#${n.id}">${esc(n.t)} →</a>`};
+const route=()=>{
+  const h=(location.hash||'#inicio').slice(1);
+  if(h==='contacto'){$('contacto').scrollIntoView();return}
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  mwb.classList.toggle('cur',SECS.some(x=>x.id===h));document.querySelectorAll('nav a,.mwg a').forEach(a=>{if(a.getAttribute('href')==='#'+(h==='sobre-mi'?'experiencia':h))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const i=P.findIndex(p=>p.id===h);
+  if(i>=0&&P[i].rows){const p=P[i];$('pt').textContent=p.t;$('pd').textContent=p.d;$('rows').innerHTML=p.rows.map(rowHTML).join('');$('next').innerHTML=nextOf(h);$('v-page').classList.add('on')}
+  else if(i>=0||h==='concursos'||h==='diseno'){
+    const G=i>=0?P[i]:h==='concursos'?CONC:DZ;
+    $('pt').textContent=G.t;$('pd').textContent=G.d;
+    $('rows').innerHTML=`<div class="jump">${G.groups.map(g=>`<a href="#${h}" data-g="g-${g.id}">${h==='concursos'?`<b>${esc(g.pz.split(' · ')[0])}</b>`:''}${esc(g.h)}</a>`).join('')}</div>`+G.groups.map(g=>`<div class="grp${h==='concursos'?' awd':''}" id="g-${g.id}"><div class="ghead"><div><p class="pz">${esc(g.pz)}</p><h2>${esc(g.h)}</h2></div><div><p>${esc(g.p)}</p>${h==='concursos'?'<p>Junto a OPM+ Atelier</p>':''}</div></div>${g.rows.map(rowHTML).join('')}</div>`).join('');
+    $('next').innerHTML=nextOf(h);$('v-page').classList.add('on');
+  }
+  else if(h==='experiencia'||h==='sobre-mi'){$('v-experiencia').classList.add('on')}
+  else{$('v-inicio').classList.add('on')}
+  window.scrollTo(0,0);peek.classList.remove('on');
+};
+window.addEventListener('hashchange',route);route();
+document.addEventListener('click',e=>{const j=e.target.closest('.jump a');if(j){e.preventDefault();$(j.dataset.g).scrollIntoView({behavior:RM?'auto':'smooth'})}});
+addEventListener('scroll',()=>$('top').classList.toggle('sc',scrollY>8),{passive:true});
+// lightbox
+const lb=$('lb'),lbi=$('lbi');let LIST=[],cur=0,last=null;
+const showLb=i=>{cur=(i+LIST.length)%LIST.length;const f=LIST[cur];lbi.src='img/'+f+'.jpg';lbi.alt=tt(f)[0];$('lbt').textContent=tt(f)[0];$('lbn').textContent=(cur+1)+' / '+LIST.length};
+const openList=(list,i)=>{LIST=list;last=document.activeElement;showLb(i);lb.classList.add('on');document.body.style.overflow='hidden';$('lbx').focus()};
+const close=()=>{lb.classList.remove('on');document.body.style.overflow='';lbi.removeAttribute('src');if(last&&last.focus)last.focus()};
+const openFig=f=>{const sc=f.closest('.car')||f.closest('.view');const figs=[...sc.querySelectorAll('figure[data-f]')];openList(figs.map(x=>x.dataset.f),figs.indexOf(f))};
+document.addEventListener('click',e=>{const f=e.target.closest('figure[data-f]');if(f)openFig(f)});
+document.addEventListener('keydown',e=>{if(lb.classList.contains('on')){if(e.key==='Escape')close();else if(e.key==='ArrowRight')showLb(cur+1);else if(e.key==='ArrowLeft')showLb(cur-1)}else if(e.key==='Enter'&&document.activeElement&&document.activeElement.matches('figure[data-f]'))openFig(document.activeElement)});
+$('lbx').onclick=close;$('lbp').onclick=()=>showLb(cur-1);$('lbnx').onclick=()=>showLb(cur+1);
+$('stage').addEventListener('click',e=>{if(e.target.id==='stage')close()});
+let x0=null;lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)showLb(cur+(d<0?1:-1));x0=null});
+// cursor + peek follow
+const cr=$('cur');let tx=0,ty=0,cx=0,cy=0;
+addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;const over=e.target.closest&&e.target.closest('figure[data-f],#show,#frame');cr.classList.toggle('big',!!over&&!lb.classList.contains('on'))},{passive:true});
+const loop=()=>{const k=RM?1:.2;cx+=(tx-cx)*k;cy+=(ty-cy)*k;cr.style.transform=`translate(${cx}px,${cy}px)`;qx+=(tx-qx)*(RM?1:.12);qy+=(ty-qy)*(RM?1:.12);peek.style.left=(qx+peek.offsetWidth/2+32)+'px';peek.style.top=qy+'px';requestAnimationFrame(loop)};
+if(matchMedia('(pointer:fine)').matches)loop();
+$('copy').onclick=async()=>{const t=$('toast');try{await navigator.clipboard.writeText('marchijuanpablo@gmail.com');t.textContent='Mail copiado'}catch(e){t.textContent='marchijuanpablo@gmail.com'}t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)};
+}
+</script>
+<script>
+(()=>{const EN={"Artista visual 3D": "3D visual artist", "Producto": "Product", "Carpintería": "Millwork", "Interiores": "Interiors", "Concursos premiados": "Award-winning competitions", "Diseño": "Design", "Experiencia": "Experience", "Contacto": "Contact", "Edición 2026": "2026 Edition", "Modelado 3D · Visualización · Diseño": "3D Modeling · Visualization · Design", "Porta": "Port", "folio": "folio", "Carta de presentación": "Cover letter", "Hola, soy Juan.": "Hi, I’m Juan.", "Estudié Arquitectura en La Plata y en algún momento me di cuenta de que lo que más disfrutaba era construir los proyectos antes de que existan: pieza por pieza, con sus medidas reales, hasta que el modelo se pueda fabricar.": "I studied Architecture in La Plata, and at some point I realized that what I enjoyed most was building projects before they exist: piece by piece, with their real dimensions, until the model is ready to be fabricated.", "Hace dos años trabajo como modelador 3D y renderista freelance, por proyecto. Entre otros, para Gabriel Verdino Studio, en carpintería arquitectónica e interiores para casas en Miami y California. En paralelo colaboro como renderista con el estudio OPM+ Atelier, con quienes hicimos los modelos y renders de cuatro concursos premiados. Este portafolio reúne ese trabajo, ordenado por área.": "For the past two years I have worked as a freelance 3D modeler and rendering artist, project by project. Among others, for Gabriel Verdino Studio, on architectural millwork and interiors for homes in Miami and California. In parallel I collaborate as a rendering artist with the studio OPM+ Atelier, with whom we produced the models and renders for four award-winning competitions. This portfolio brings that work together, organized by area.", "Carpintería a medida, interiores, producto y concursos de arquitectura, modelados en 3D a partir de planos técnicos.": "Custom millwork, interiors, product and architecture competitions, modeled in 3D from technical drawings.", "Modelador 3D y renderista freelance · Arquitectura FAU-UNLP · La Plata, Argentina": "Freelance 3D modeler and rendering artist · Architecture FAU-UNLP · La Plata, Argentina", "Cocina de roble y granito": "Oak and granite kitchen", "Interiores · Residencial": "Interiors · Residential", "1er premio": "1st prize", "Identidad BA 2026": "Identidad BA 2026", "Frente Costero de Miramar": "Miramar Waterfront", "1ra mención": "1st honorable mention", "Ex Terminal de Jujuy": "Former Jujuy Bus Terminal", "2do premio": "2nd prize", "Acceso a Luján": "Luján City Gateway", "Trabajo": "Work", "Proyectos organizados por área. Cada imagen parte de un modelo 3D construido con medidas reales.": "Projects organized by area. Every image starts from a 3D model built to real dimensions.", "Mobiliario, iluminación y herrajes": "Furniture, lighting and hardware", "Muebles empotrados y a medida": "Built-in and custom furniture", "Cocinas, residencial y gastronomía": "Kitchens, residential and hospitality", "Identidad BA, Miramar, Jujuy y Luján": "Identidad BA, Miramar, Jujuy and Luján", "Identidad, wayfinding y redes": "Identity, wayfinding and social media", "Cada imagen está renderizada a partir de un modelo 3D construido en base a planos técnicos, para garantizar fidelidad al producto.": "Every image is rendered from a 3D model built from technical drawings, to guarantee fidelity to the product.", "Plano técnico": "Technical drawing", "Plantas, vistas y cortes acotados son la base del modelo.": "Dimensioned plans, elevations and sections are the basis of the model.", "Modelo 3D": "3D model", "Geometría exacta de cada módulo, herraje y terminación.": "Exact geometry of every module, fitting and finish.", "Render final": "Final render", "Materiales, luz y encuadre fotográfico.": "Materials, light and photographic framing.", "Vistas acotadas": "Dimensioned views", "Geometría exacta": "Exact geometry", "Materiales y luz": "Materials and light", "Selección": "Selection", "Una muestra de distintos proyectos. Arrastrá o usá las flechas; cada imagen se abre en alta.": "A sample of different projects. Drag or use the arrows; each image opens in high resolution.", "Cuchetas a medida": "Custom bunk beds", "Lámpara de mesa": "Table lamp", "Vidrio ahumado y metal satinado": "Smoked glass and satin metal", "Mueble de TV con panel de varillas": "TV unit with slatted panel", "Cocina blanca con dos islas": "White kitchen with two islands", "Puesto de café": "Coffee kiosk", "Producto urbano": "Urban product", "Biblioteca con arco": "Arched bookcase", "Cocina azul y roble claro": "Blue and light oak kitchen", "Mueble con puertas en espiga": "Cabinet with herringbone doors", "Fondo neutro": "Neutral background", "Mirador en los médanos": "Dune lookout", "Escritorio empotrado": "Built-in desk", "Aplique de pared": "Wall sconce", "Alabastro y latón cepillado": "Alabaster and brushed brass", "Barra y estantería": "Bar counter and shelving", "Cocina con isla de nogal": "Kitchen with walnut island", "Plaza de noche": "Plaza at night", "Pizzas El Desierto": "Pizzas El Desierto", "Identidad y packaging": "Identity and packaging", "2025 – hoy": "2025 – present", "Modelador 3D": "3D modeler", "Gabriel Verdino Studio · remoto": "Gabriel Verdino Studio · remote", "Desarrollo y revisión de modelos 3D de alta precisión de carpintería arquitectónica, mobiliario a medida e interiores para proyectos residenciales en Miami y California.": "Development and review of high-precision 3D models of architectural millwork, custom furniture and interiors for residential projects in Miami and California.", "2023 – hoy": "2023 – present", "Modelado 3D, visualización y documentación": "3D modeling, visualization and documentation", "Proyectos de arquitectura e interiores": "Architecture and interior projects", "Modelos 3D, renders, recorridos y documentación técnica para arquitectura, interiorismo y carpintería.": "3D models, renders, walkthroughs and technical documentation for architecture, interior design and millwork.", "Nov 2024 – Feb 2025": "Nov 2024 – Feb 2025", "Dibujante CAD y modelador 3D": "CAD drafter and 3D modeler", "VS Arquitectura · contrato temporal": "VS Arquitectura · fixed-term contract", "Legajo de obra y representación gráfica para la presentación del proyecto.": "Construction documents and graphic representation for the project presentation.", "Experiencia, formación y herramientas →": "Experience, education and tools →", "Artista visual 3D y arquitecto en formación (FAU-UNLP). Modelado de carpintería arquitectónica, mobiliario e interiores para proyectos residenciales en Estados Unidos, y visualización de propuestas premiadas en concursos nacionales.": "3D visual artist and architecture student (FAU-UNLP). Modeling of architectural millwork, furniture and interiors for residential projects in the United States, and visualization of award-winning proposals in national competitions.", "Experiencia profesional": "Professional experience", "Concursos": "Competitions", "1er premio · Identidad BA": "1st prize · Identidad BA", "Junto a OPM+ Atelier": "With OPM+ Atelier", "Concurso nacional vinculante de elementos urbanos para el Microcentro (SCA, FADEA).": "Binding national competition for street furniture in downtown Buenos Aires (SCA, FADEA).", "1er premio · Frente Costero de Miramar": "1st prize · Miramar Waterfront", "Concurso nacional de ideas rectoras y master plan (CAPBA IX, FADEA).": "National ideas and master plan competition (CAPBA IX, FADEA).", "1ra mención · Ex Terminal de Jujuy": "1st honorable mention · Former Jujuy Bus Terminal", "Concurso nacional de anteproyectos (COPAUJ, FADEA).": "National design competition (COPAUJ, FADEA).", "2do premio · Acceso a Luján": "2nd prize · Luján City Gateway", "Concurso provincial de ideas (Municipio de Luján, CAUBA).": "Provincial ideas competition (Municipality of Luján, CAUBA).", "Formación e investigación": "Education and research", "2021 – hoy": "2021 – present", "Arquitectura y Urbanismo": "Architecture and Urban Planning", "Cursada completa; cuatro finales pendientes.": "Coursework completed; four final exams remaining.", "Beca EVC-CIN": "EVC-CIN Scholarship", "Beca de Estímulo a las Vocaciones Científicas, por concurso.": "Research scholarship (Estímulo a las Vocaciones Científicas), awarded by competition.", "33ª Jornadas de Jóvenes Investigadores AUGM": "33rd AUGM Young Researchers Conference", "Embajador de la UNLP, movilidad financiada por la universidad.": "UNLP ambassador, travel funded by the university.", "Pasantía de investigación rentada": "Paid research internship", "Seleccionado por concurso.": "Selected by competition.", "Identidad visual, wayfinding y señalética, piezas para redes": "Visual identity, wayfinding and signage, social media", "Idiomas": "Languages", "Español nativo, inglés B1, portugués A2": "Spanish (native), English B1, Portuguese A2", "Base": "Based in", "Copiar mail": "Copy email", "Mail copiado": "Email copied", "© 2026 Juan Pablo Marchi · Todas las imágenes son renders de modelos 3D propios.": "© 2026 Juan Pablo Marchi · All images are renders of my own 3D models.", "Ver": "View", "Cerrar": "Close", "Inicio": "Home", "Secciones": "Sections", "Portafolio": "Portfolio", "Retrato de Juan Pablo Marchi": "Portrait of Juan Pablo Marchi", "Imagen anterior": "Previous image", "Imagen siguiente": "Next image", "presentación": "slideshow", "Nueva cubierta de la ex terminal": "New roof over the former terminal", "Mueble de TV con nichos iluminados": "TV unit with lit niches", "Elementos urbanos en la vereda": "Street furniture on the sidewalk", "Cocina abierta": "Open kitchen", "Aparador de nogal": "Walnut sideboard", "Ver concursos premiados": "See award-winning competitions", "Galería de renders seleccionados": "Gallery of selected renders", "Anterior": "Previous", "Siguiente": "Next", "Imagen ampliada": "Enlarged image", "Piezas aisladas sobre fondo neutro, modeladas desde sus fichas técnicas.": "Isolated pieces on a neutral background, modeled from their spec sheets.", "Herrajes dorados": "Gold hardware", "Globo opal, latón y base de travertino": "Opal globe, brass and travertine base", "Lámpara de pie en arco": "Arc floor lamp", "Acero negro y difusor opal": "Black steel and opal diffuser", "Bisagras de acero": "Steel hinges", "Soporte de estante": "Shelf support", "Tiradores circulares": "Round pulls", "Carpintería →": "Millwork →", "Carpintería modelada módulo por módulo: del modelo 3D, base para fabricar, al render final.": "Millwork modeled module by module: from the 3D model, the basis for fabrication, to the final render.", "Biblioteca con nicho en arco": "Bookcase with arched niche", "Muebles de TV": "TV units", "Placares y bibliotecas": "Wardrobes and bookcases", "Residencial": "Residential", "Dormitorio con cuchetas empotradas, escalera central, nichos y cajoneras.": "Bedroom with built-in bunk beds, central ladder, niches and drawers.", "Mobiliario": "Furniture", "Pieza aislada en roble, del modelo 3D al render, y su versión empotrada con despiece de módulos.": "Standalone oak piece, from 3D model to render, and its built-in version with an exploded view of the modules.", "Modelo para fabricación": "Model for fabrication", "Mueble en explotada": "Exploded view", "Despiece de módulos": "Module breakdown", "Dos soluciones en roble: nichos redondeados con luz integrada y panel de varillas con mesada de piedra.": "Two oak solutions: rounded niches with integrated lighting, and a slatted panel with a stone top.", "Mueble de TV y mármol": "TV unit and marble", "Escritorio con estantes superiores, cajonera y luz bajo alacena.": "Desk with upper shelves, drawers and under-cabinet lighting.", "Placares, bibliotecas y muebles bajos con iluminación lineal.": "Wardrobes, bookcases and low cabinets with linear lighting.", "Placard en arco y banco": "Arched wardrobe and bench", "Mueble bajo con luz lineal": "Low cabinet with linear light", "Biblioteca empotrada": "Built-in bookcase", "Placard con perfiles LED": "Wardrobe with LED profiles", "Cocina de roble": "Oak kitchen", "Estantería con luz integrada": "Shelving with integrated lighting", "Interiores →": "Interiors →", "Proyectos residenciales y gastronómicos, con la luz natural y artificial resueltas.": "Residential and hospitality projects, with natural and artificial light fully resolved.", "Cocina de roble y granito negro": "Oak and black granite kitchen", "Cocina blanca con isla de nogal": "White kitchen with walnut island", "Cocina abierta con colgantes": "Open kitchen with pendants", "Doble altura con balcón curvo": "Double-height space with curved balcony", "Bar de roble y laca verde": "Oak and green lacquer bar", "Otros interiores": "Other interiors", "Cocina en roble con isla de granito, colgantes lineales y cocina profesional.": "Oak kitchen with granite island, linear pendants and professional range.", "Alacenas blancas con molduras, isla de nogal y grifería dorada, del modelo 3D al render.": "White molded cabinets, walnut island and gold fixtures, from 3D model to render.", "Cocina blanca y nogal": "White and walnut kitchen", "Cocina con lámpara de varillas": "Kitchen with rod chandelier", "Cocina amplia con dos islas de mármol, campana revestida y colgantes de bronce.": "Spacious kitchen with two marble islands, clad hood and bronze pendants.", "Cocina integrada al comedor y al living, con isla de mármol y colgantes de vidrio.": "Kitchen open to the dining and living areas, with marble island and glass pendants.", "Muebles bajos azul profundo, alacenas de roble claro y mesada de mármol.": "Deep blue base cabinets, light oak uppers and marble countertop.", "Modelo 3D de arquitectura interior: estar en doble altura, balcón curvo y cielorraso con vigas.": "Interior architecture 3D model: double-height living room, curved balcony and beamed ceiling.", "Gastronomía": "Hospitality", "Barra de roble, paneles verdes con luz lineal y cava.": "Oak bar, green panels with linear lighting and wine cellar.", "Roble y laca verde": "Oak and green lacquer", "Pasillo de cava": "Wine cellar corridor", "Cocinas, baños, dormitorios y espacios comerciales.": "Kitchens, bathrooms, bedrooms and commercial spaces.", "Cocina negra": "Black kitchen", "Hall y escalera": "Hall and staircase", "Cocina y comedor": "Kitchen and dining", "Cocina con colgantes": "Kitchen with pendants", "Baño": "Bathroom", "Vanitory flotante": "Floating vanity", "Dormitorio": "Bedroom", "Cabecero iluminado": "Lit headboard", "Hall de doble altura": "Double-height hall", "Comercial": "Commercial", "Recepción": "Reception", "Isla curva": "Curved island", "Concursos premiados →": "Award-winning competitions →", "Junto a OPM+ Atelier. Modelado 3D y renders de elaboración propia para cuatro propuestas premiadas en concursos nacionales.": "With OPM+ Atelier. 3D modeling and renders of my own for four award-winning proposals in national competitions.", "Ex Terminal de Ómnibus de Jujuy": "Former Jujuy Bus Terminal", "Acceso a la ciudad de Luján": "Luján City Gateway", "1er premio · 2026": "1st prize · 2026", "Concurso nacional de anteproyectos vinculante: diseño de elementos urbanos para el Microcentro de Buenos Aires (SCA, FADEA). Puestos comerciales, bancos, macetas y tótems diseñados como producto, con planos técnicos de cada pieza.": "Binding national design competition: street furniture for downtown Buenos Aires (SCA, FADEA). Kiosks, benches, planters and totems designed as products, with technical drawings for every piece.", "Peatonal con puesto y macetas": "Pedestrian street with kiosk and planters", "Puestos comerciales": "Kiosks", "Tótem de información": "Information totem", "Calle nivelada": "Level street", "Banco lineal": "Linear bench", "Macetas": "Planters", "Lámina técnica: puestos": "Technical sheet: kiosks", "Plantas, vistas y cortes": "Plans, elevations and sections", "Lámina técnica: bancos y macetas": "Technical sheet: benches and planters", "Lámina técnica: tótems y señalética": "Technical sheet: totems and signage", "Lámina: implantación": "Sheet: site plan", "Plantas y vistas": "Plans and elevations", "Concurso nacional de ideas rectoras y master plan (CAPBA Distrito IX, Municipalidad de General Alvarado, FADEA).": "National ideas and master plan competition (CAPBA District IX, Municipality of General Alvarado, FADEA).", "Vista aérea del frente costero": "Aerial view of the waterfront", "Bulevar arbolado": "Tree-lined boulevard", "Arroyo y pasarela": "Stream and footbridge", "Parque de humedales": "Wetland park", "Paseo peatonal": "Pedestrian promenade", "Concurso nacional de anteproyectos para la refuncionalización de la ex terminal y su entorno (COPAUJ, FADEA).": "National design competition for the adaptive reuse of the former terminal and its surroundings (COPAUJ, FADEA).", "Plaza cubierta": "Covered plaza", "Vista aérea": "Aerial view", "Galería en altura": "Elevated gallery", "Patio interior": "Inner courtyard", "Patio con escalera": "Courtyard with stairs", "Axonometría del conjunto": "Axonometric of the complex", "Lámina: cortes e interiores": "Sheet: sections and interiors", "Concurso provincial de ideas para la puesta en valor del acceso a la ciudad (Municipio de Luján, CAUBA).": "Provincial ideas competition for the renewal of the city gateway (Municipality of Luján, CAUBA).", "Eje hacia la Basílica": "Axis toward the Basilica", "Paseo del río": "Riverside walk", "Plaza y recova": "Plaza and arcade", "Diseño →": "Design →", "Wayfinding, señalética, identidad visual y piezas para redes: el mismo criterio de orden y fidelidad, aplicado a la gráfica.": "Wayfinding, signage, visual identity and social media: the same order and precision, applied to graphics.", "Orientar en el espacio": "Finding your way", "Marcas completas": "Complete brands", "Piezas para redes": "Social media pieces", "Wayfinding y señalética": "Wayfinding and signage", "Directorios, guías de planta y planos de evacuación pensados para leerse de un vistazo, con jerarquía clara y pictogramas.": "Directories, floor guides and evacuation plans designed to be read at a glance, with clear hierarchy and pictograms.", "Directorio de sala": "Room directory", "Señalética": "Signage", "Guía de planta, gimnasio": "Floor guide, gym", "Plano de mesas, patio gastronómico": "Table map, food court", "Plan de evacuación, reserva costera": "Evacuation plan, coastal reserve", "Identidad visual": "Visual identity", "Logo, paleta, tipografía, packaging, papelería y aplicación en el local, resueltos como un sistema.": "Logo, palette, typography, packaging, stationery and in-store application, resolved as a system.", "Identidad y local": "Identity and store", "Sistema gráfico": "Graphic system", "Lámina: identidad Che!": "Sheet: Che! identity", "Redes sociales": "Social media", "Posteos, historias e íconos destacados que extienden cada identidad al feed.": "Posts, stories and highlight icons that extend each identity to the feed.", "Producto →": "Product →", "Concurso · 1ra mención": "Competition · 1st honorable mention", "Concurso · 1er premio": "Competition · 1st prize", "Concurso · 2do premio": "Competition · 2nd prize", "Juan Pablo Marchi Portfolio": "Juan Pablo Marchi Portfolio", "Florida y Corrientes": "Florida & Corrientes", "Lavalle y Florida": "Lavalle & Florida", "Florida y Roque Sáenz Peña": "Florida & Roque Sáenz Peña", "Mis trabajos": "My work", "Perfil": "Profile", "Elegí qué querés ver": "Choose what to see", "Documentación técnica": "Technical documentation", "Documentación técnica →": "Technical documentation →", "Arquitecto en formación (FAU-UNLP) y modelador 3D. Trabajo a partir de planos técnicos: modelo cada pieza con sus medidas reales, la visualizo con realismo fotográfico y la documento para obra.": "Architecture student (FAU-UNLP) and 3D modeler. I work from technical drawings: I model every piece to its real dimensions, visualize it with photographic realism and document it for construction.", "Elegí un área. Cada imagen parte de un modelo 3D o de un plano construido con medidas reales.": "Choose an area. Every image starts from a 3D model or a drawing built to real dimensions.", "Planos ejecutivos, legajos de obra y detalles": "Construction drawings, permit sets and details", "Documentación técnica de obra: plantas, cortes, instalaciones, detalles y planillas, dibujados para construir.": "Construction documentation: plans, sections, MEP, details and schedules, drawn to be built.", "Reforma de departamento": "Apartment renovation", "Vivienda unifamiliar": "Single-family house", "Polideportivo": "Sports center", "Vivienda en altura": "Mid-rise housing", "Centro escénico polivalente": "Multipurpose performing arts center", "Legajo ejecutivo": "Construction set", "Reforma integral de un departamento: preexistencia, demolición, propuesta, instalaciones, planillas de carpinterías y vistas acotadas, cada una con su render.": "Full renovation of an apartment: existing conditions, demolition, proposal, MEP, window and door schedules and dimensioned elevations, each with its render.", "Planta existente": "Existing plan", "Preexistencia": "Existing conditions", "Demolición y construcción": "Demolition and new work", "Planta": "Plan", "Planta de propuesta": "Proposed plan", "Equipamiento y solados": "Furniture and flooring", "Axonometría de propuesta": "Proposed axonometric", "Vista general": "Overall view", "Mueble de living": "Living room unit", "Vista acotada": "Dimensioned elevation", "Living": "Living room", "Instalación de agua": "Water supply", "Suministro": "Supply", "Instalación sanitaria": "Plumbing", "Desagües": "Drainage", "Instalación eléctrica": "Electrical", "Bocas y circuitos": "Outlets and circuits", "Planilla de carpinterías": "Window and door schedule", "Ventanas": "Windows", "Puerta ventana y mampara": "French door and shower screen", "Isla y comedor": "Island and dining", "Cocina y lavadero": "Kitchen and laundry", "Legajo de obra": "Permit set", "Del anteproyecto al legajo: replanteo de fundaciones y muros, cortes constructivos con detalles, electricidad y planilla de carpinterías.": "From schematic design to permit set: foundation and wall layout, construction sections with details, electrical and window and door schedule.", "Fachada": "Facade", "Planta baja": "Ground floor", "Anteproyecto": "Schematic design", "Planta alta": "Upper floor", "Replanteo de fundaciones": "Foundation layout", "Esc. 1:50": "Scale 1:50", "Esc. 1:25": "Scale 1:25", "Replanteo de muros, planta baja": "Wall layout, ground floor", "Replanteo de muros, planta alta": "Wall layout, upper floor", "Cortes constructivos y detalles": "Construction sections and details", "Electricidad y locales húmedos": "Electrical and wet rooms", "Proyecto académico": "Academic project", "Planta, corte, planta de fundaciones y catálogo de paneles de fachada con su despiece.": "Plan, section, foundation plan and facade panel catalog with its breakdown.", "Documentación": "Documentation", "Corte": "Section", "Planta de fundaciones": "Foundation plan", "Estructura": "Structure", "Catálogo de paneles": "Panel catalog", "Despiece": "Breakdown", "Axonometría del conjunto en su contexto y memoria gráfica de circulaciones y climatización.": "Axonometric of the complex in its context and graphic report on circulation and climate strategies.", "Inserción urbana": "Urban context", "Memoria gráfica descriptiva": "Graphic design report", "Circulación y climatización": "Circulation and climate", "Axonometría explotada del sistema constructivo e implantación en el sitio.": "Exploded axonometric of the construction system and site plan.", "Axonometría explotada": "Exploded axonometric", "Sistema constructivo": "Construction system", "Implantación": "Site plan", "Axonometría": "Axonometric"};
+const RX=[[/^(\d+) imágenes$/,'$1 images'],[/^(\d+) premios$/,'$1 awards'],[/^(\d+) piezas$/,'$1 pieces']];
+const AT=['aria-label','alt','title','aria-roledescription'];
+let L='es';try{L=new URLSearchParams(location.search).get('lang')||localStorage.getItem('jpm-lang')||((navigator.language||'es').toLowerCase().startsWith('es')?'es':'en')}catch(e){}
+if(L!=='en')L='es';
+const tr=s=>{const t=s.trim();if(!t)return null;let e=EN[t];if(e==null){for(const[r,v] of RX)if(r.test(t)){e=t.replace(r,v);break}}return e==null?null:s.replace(t,e)};
+function node(n){if(n.nodeType===3){if(n.parentElement&&n.parentElement.closest('script,style'))return;
+  if(L==='en'){if(n.__en!==n.nodeValue){const v=tr(n.nodeValue);if(v!=null&&v!==n.nodeValue){n.__es=n.nodeValue;n.__en=v;n.nodeValue=v}}}
+  else if(n.__en!==undefined&&n.nodeValue===n.__en){n.nodeValue=n.__es;n.__en=undefined}}
+ else if(n.nodeType===1){const o=n.__esA||(n.__esA={});for(const a of AT){const v=n.getAttribute(a);if(v==null)continue;
+  if(L==='en'){if(o[a+'_en']!==v){const t=tr(v);if(t!=null){o[a]=v;o[a+'_en']=t;n.setAttribute(a,t)}}}
+  else if(o[a+'_en']===v){n.setAttribute(a,o[a]);o[a+'_en']=undefined}}}}
+function all(r){node(r);const w=document.createTreeWalker(r,5);let n;while(n=w.nextNode())node(n)}
+const mo=new MutationObserver(ms=>{mo.disconnect();for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(all);else node(m.target)}obs()});
+const obs=()=>mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:AT});
+const b=document.getElementById('lang');
+function apply(){mo.disconnect();document.documentElement.lang=L;all(document.body);document.title='Juan Pablo Marchi '+(L==='en'?'Portfolio':'Portafolio');
+ b.querySelectorAll('span').forEach(x=>x.classList.toggle('on',x.dataset.l===L));b.setAttribute('aria-label',L==='en'?'Ver en español':'View in English');b.__esA={};obs()}
+b.addEventListener('click',()=>{L=L==='en'?'es':'en';try{localStorage.setItem('jpm-lang',L)}catch(e){}apply()});
+const T=document.getElementById('ltoast');let saved=null;try{saved=localStorage.getItem('jpm-lang')}catch(e){}
+const hide=()=>{T.classList.remove('on');clearTimeout(T._t)};
+T.querySelectorAll('div button').forEach(x=>{x.classList.toggle('on',x.dataset.l===L);x.addEventListener('click',()=>{L=x.dataset.l;try{localStorage.setItem('jpm-lang',L)}catch(e){}apply();hide()})});
+T.querySelector('.x').addEventListener('click',hide);
+if(!saved){setTimeout(()=>{T.classList.add('on');b.classList.add('pulse');T._t=setTimeout(hide,10000)},900)}
+apply()})();
+</script>
+</body>
+</html>
